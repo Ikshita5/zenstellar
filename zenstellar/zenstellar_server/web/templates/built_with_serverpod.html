@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenstellar | Explore Beyond Earth</title>
+  <meta name="description" content="Explore orbital mechanics, design space missions and discover the science of our universe with Zenstellar.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #080d19;
+      color: #edf2ff;
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 7%; border-bottom: 1px solid #202a40;
+      position: sticky; top: 0; background: #080d19ee; z-index: 5;
+    }
+    .brand { font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+    .brand span { color: #76d6cf; }
+    .nav-links { display: flex; gap: 25px; color: #b4bfd4; font-size: 14px; }
+    .nav-links a:hover { color: #76d6cf; }
+    .hero {
+      padding: 100px 8% 85px; min-height: 510px;
+      background: radial-gradient(ellipse at 78% 45%, #244b6655, transparent 42%),
+                  radial-gradient(ellipse at 20% 20%, #273d7250, transparent 45%);
+    }
+    .eyebrow { color: #76d6cf; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.08; max-width: 750px; margin: 20px 0; }
+    h1 span { color: #76d6cf; }
+    .hero p { color: #aebbd0; max-width: 570px; font-size: 17px; }
+    .hero-actions { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 8px; padding: 12px 20px;
+      background: #76d6cf; color: #07131c; font-weight: 750; cursor: pointer;
+    }
+    .btn.secondary { background: transparent; color: #eaf3ff; border: 1px solid #53627b; }
+    .section { padding: 65px 8%; }
+    .section h2 { font-size: 32px; margin: 8px 0; }
+    .muted { color: #9eabc1; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 28px; }
+    .card {
+      background: linear-gradient(145deg, #151f33, #101827);
+      border: 1px solid #293750; border-radius: 15px; padding: 25px;
+    }
+    .card .symbol { font-size: 28px; margin-bottom: 13px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: #aab7cc; font-size: 14px; }
+    .card button { margin-top: 18px; }
+    .workspace { background: #0d1525; }
+    .panel {
+      margin-top: 25px; padding: 25px; background: #151f33;
+      border: 1px solid #293750; border-radius: 15px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 18px; }
+    .field { flex: 1; min-width: 180px; }
+    label { display: block; color: #bdc9db; font-size: 13px; margin-bottom: 7px; }
+    input, select {
+      width: 100%; padding: 11px; border-radius: 7px;
+      border: 1px solid #3b4b64; background: #0a1220; color: white;
+    }
+    .result {
+      margin-top: 20px; padding: 17px; background: #0b2930;
+      border: 1px solid #28615e; border-radius: 9px; color: #a9eee2;
+    }
+    .result strong { font-size: 23px; display: block; }
+    .challenge { margin-top: 20px; }
+    .challenge button { margin: 8px 8px 0 0; }
+    footer { padding: 28px 8%; border-top: 1px solid #202a40; color: #8492aa; font-size: 13px; }
+    @media(max-width: 650px) {
+      .nav { align-items: flex-start; gap: 15px; flex-direction: column; }
+      .nav-links { gap: 14px; flex-wrap: wrap; }
+      .hero { padding-top: 70px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#">ZEN<span>STELLAR</span></a>
+    <div class="nav-links">
+      <a href="#explore">Explore</a>
+      <a href="#simulator">Orbit Simulator</a>
+      <a href="#missions">Missions</a>
+      <a href="#challenge">Challenge Lab</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">A new perspective on space</div>
+    <h1>Explore the universe.<br><span>Understand your place.</span></h1>
+    <p>
+      Discover orbital mechanics, experiment with space missions and explore
+      the science behind humanity's journey beyond Earth.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#explore">Start exploring</a>
+      <a class="btn secondary" href="#simulator">Try orbit simulator</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="explore">
+      <div class="eyebrow">Your space laboratory</div>
+      <h2>Explore beyond the ordinary.</h2>
+      <p class="muted">Four ways to learn, experiment and think like a space scientist.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">🪐</div>
+          <h3>Orbit Simulator</h3>
+          <p>Explore how altitude affects orbital speed and the time a satellite takes to orbit Earth.</p>
+          <button class="btn" onclick="document.querySelector('#simulator').scrollIntoView({behavior:'smooth'})">Explore simulator</button>
+        </article>
+        <article class="card">
+          <div class="symbol">🚀</div>
+          <h3>Mission Designer</h3>
+          <p>Choose a mission type, destination and objective. Build a hypothetical space mission.</p>
+          <button class="btn" onclick="document.querySelector('#missions').scrollIntoView({behavior:'smooth'})">Design a mission</button>
+        </article>
+        <article class="card">
+          <div class="symbol">🔭</div>
+          <h3>Space Research Observatory</h3>
+          <p>Discover trusted astronomy resources and explore real space research from NASA.</p>
+          <a class="btn" href="https://science.nasa.gov/" target="_blank" rel="noopener">Explore NASA science</a>
+        </article>
+        <article class="card">
+          <div class="symbol">🛰️</div>
+          <h3>Mission Challenge Lab</h3>
+          <p>Test your understanding of orbital mechanics and solve conceptual aerospace challenges.</p>
+          <button class="btn" onclick="document.querySelector('#challenge').scrollIntoView({behavior:'smooth'})">Try a challenge</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workspace" id="simulator">
+      <div class="eyebrow">Interactive experiment 01</div>
+      <h2>Orbit Simulator</h2>
+      <p class="muted">Change the satellite's altitude and calculate an ideal circular orbit around Earth.</p>
+      <div class="panel">
+        <div class="field">
+          <label for="altitude">Altitude above Earth's surface (km)</label>
+          <input id="altitude" type="number" min="160" max="35786" value="400">
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="calculateOrbit()">Calculate orbit</button>
+        <div class="result" id="orbitResult" aria-live="polite">
+          <strong>7.67 km/s</strong>
+          Approximate orbital speed at 400 km altitude.
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:12px">Model assumes a circular orbit around Earth and ignores atmospheric drag and other perturbations.</p>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="eyebrow">Interactive experiment 02</div>
+      <h2>Mission Designer</h2>
+      <p class="muted">Create a hypothetical mission profile and see its primary objective.</p>
+      <div class="panel">
+        <div class="controls">
+          <div class="field">
+            <label for="missionType">Mission type</label>
+            <select id="missionType">
+              <option value="Earth observation">Earth observation</option>
+              <option value="Communication">Communication</option>
+              <option value="Weather monitoring">Weather monitoring</option>
+              <option value="Scientific research">Scientific research</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="missionOrbit">Orbit selection</label>
+            <select id="missionOrbit">
+              <option>Low Earth Orbit (LEO)</option>
+              <option>Medium Earth Orbit (MEO)</option>
+              <option>Geostationary Orbit (GEO)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" style="margin-top:18px" onclick="designMission()">Generate mission profile</button>
+        <div class="result" id="missionResult" aria-live="polite">Your mission profile will appear here.</div>
+      </div>
+    </section>
+
+    <section class="section workspace" id="challenge">
+      <div class="eyebrow">Interactive experiment 03</div>
+      <h2>Mission Challenge Lab</h2>
+      <p class="muted">A quick conceptual challenge. Choose the best answer.</p>
+      <div class="panel challenge">
+        <h3>Why do satellites in lower circular orbits generally travel faster than satellites in higher circular orbits?</h3>
+        <button class="btn secondary" onclick="answer(false)">A. Earth's rotation is faster there</button>
+        <button class="btn secondary" onclick="answer(true)">B. Earth's gravitational pull is stronger there</button>
+        <button class="btn secondary" onclick="answer(false)">C. There is no gravity in higher orbits</button>
+        <div class="result" id="answerResult" aria-live="polite">Choose an answer to see the explanation.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Keep discovering</div>
+      <h2>The universe is still waiting.</h2>
+      <p class="muted">Explore current discoveries, missions and educational resources.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://www.nasa.gov/missions/" target="_blank" rel="noopener">Explore NASA missions</a>
+        <a class="btn secondary" href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener">Discover the solar system</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>ZENSTELLAR · Explore. Experiment. Understand. <span style="float:right">Built for curious minds.</span></footer>
+
+  <script>
+    function calculateOrbit() {
+      const altitude = Number(document.getElementById('altitude').value);
+      const result = document.getElementById('orbitResult');
+      if (!Number.isFinite(altitude) || altitude < 160 || altitude > 35786) {
+        result.textContent = 'Enter an altitude between 160 km and 35,786 km.';
+        return;
+      }
+      const earthRadius = 6371;
+      const mu = 398600.4418;
+      const radius = earthRadius + altitude;
+      const speed = Math.sqrt(mu / radius);
+      const period = 2 * Math.PI * Math.sqrt(Math.pow(radius, 3) / mu);
+      const hours = Math.floor(period / 60);
+      const minutes = Math.round(period % 60);
+      result.innerHTML = '<strong>' + speed.toFixed(2) + ' km/s</strong>Orbital speed<br>Orbital period: ' + hours + ' hours ' + minutes + ' minutes';
+    }
+
+    function designMission() {
+      const type = document.getElementById('missionType').value;
+      const orbit = document.getElementById('missionOrbit').value;
+      const objectives = {
+        'Earth observation': 'Collect images and data about Earth’s surface, land use and environmental changes.',
+        'Communication': 'Relay communication signals between distant ground stations and users.',
+        'Weather monitoring': 'Observe cloud systems and atmospheric patterns to support weather forecasting.',
+        'Scientific research': 'Collect measurements that help researchers investigate space and Earth's environment.'
+      };
+      document.getElementById('missionResult').innerHTML =
+        '<strong>' + type + ' mission</strong>Selected orbit: ' + orbit +
+        '<br>Primary objective: ' + objectives[type] +
+        '<br><br><span style="font-size:13px">This is a conceptual mission profile, not a flight-ready engineering design.</span>';
+    }
+
+    function answer(correct) {
+      document.getElementById('answerResult').textContent = correct
+        ? 'Correct! Gravity is stronger closer to Earth. A satellite in a lower circular orbit needs a higher orbital speed to remain in that orbit.'
+        : 'Not quite. The key is gravity: it is stronger closer to Earth, so a lower circular orbit requires a higher orbital speed.';
+    }
+
+    calculateOrbit();
+  </script>
+</body>
+</html>

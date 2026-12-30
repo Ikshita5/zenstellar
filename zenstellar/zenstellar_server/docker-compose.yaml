@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: zenstellar
+      POSTGRES_PASSWORD: "VPDTxcziujsjk5AC3eIIV6ocfkir0ynd"
+    volumes:
+      - zenstellar_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: zenstellar_test
+      POSTGRES_PASSWORD: "2xKE72vOWLDs2E4IUVE1_t-l9odTZxaH"
+    volumes:
+      - zenstellar_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  zenstellar_data:
+  zenstellar_test_data:
