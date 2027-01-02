@@ -28,16 +28,62 @@ function SolarScene({selected,onSelect,wide=false}) {
   scene.add(new THREE.AmbientLight(0xffffff,1.15)); const sunLight=new THREE.PointLight(0xffe3ad,2600,1800); scene.add(sunLight);
   const sun=new THREE.Mesh(new THREE.SphereGeometry(10,48,48),new THREE.MeshBasicMaterial({color:0xffc66e})); scene.add(sun);
   const glow=new THREE.Mesh(new THREE.SphereGeometry(13,32,32),new THREE.MeshBasicMaterial({color:0xffa53c,transparent:true,opacity:.12})); scene.add(glow);
-  const starsGeo=new THREE.BufferGeometry(), arr=[]; for(let i=0;i<2400;i++){const r=700*Math.random(), a=Math.random()*Math.PI*2, z=(Math.random()-.5)*700; arr.push(Math.cos(a)*r,z,Math.sin(a)*r);}
-  starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3)); scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xb9c9ff,size:1.25,transparent:true,opacity:.85})));
+  const starsGeo=new THREE.BufferGeometry(), arr=[]; for(let i=0;i<7000;i++){const r=700*Math.random(), a=Math.random()*Math.PI*2, z=(Math.random()-.5)*700; arr.push(Math.cos(a)*r,z,Math.sin(a)*r);}
+  starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3)); scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xb9c9ff,size:1.5,transparent:true,opacity:.85})));
   const meshes=[];
+  const textureLoader = new THREE.TextureLoader();
+
+const textureFiles = {
+  Mercury: 'mercury.jpg',
+  Venus: 'venus.jpg',
+  Earth: 'earth.jpg',
+  Mars: 'mars.jpg',
+  Jupiter: 'jupiter.jpg',
+  Saturn: 'saturn.jpg',
+  Uranus: 'uranus.jpg',
+  Neptune: 'neptune.jpg'
+};
   planets.forEach((p,i)=>{
    const radius=[1.6,2.7,2.9,2.1,7.5,6.5,4.8,4.6][i], orbit=22+Math.pow(i+1,1.48)*12;
    const geo=new THREE.BufferGeometry(), pts=[]; for(let k=0;k<=256;k++){let a=k/256*Math.PI*2;pts.push(Math.cos(a)*orbit,0,Math.sin(a)*orbit);}
    geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3)); scene.add(new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:0x52617f,transparent:true,opacity:.38})));
-   const mat=new THREE.MeshStandardMaterial({color:p.color,roughness:.88,metalness:.02});
-   const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,40,32),mat); mesh.position.set(Math.cos(i*1.4)*orbit,0,Math.sin(i*1.4)*orbit); mesh.userData={planet:p}; scene.add(mesh); meshes.push(mesh);
-   if(p.name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(radius*1.25,radius*2.1,80),new THREE.MeshBasicMaterial({color:0xcdbb99,side:THREE.DoubleSide,transparent:true,opacity:.65})); ring.rotation.x=-Math.PI/2.25; mesh.add(ring);}
+   const texture = textureLoader.load(`/textures/${textureFiles[p.name]}`);
+texture.colorSpace = THREE.SRGBColorSpace;
+
+const mat = new THREE.MeshStandardMaterial({
+  map: texture,
+  roughness: 0.88,
+  metalness: 0.02
+});
+
+const mesh = new THREE.Mesh(
+  new THREE.SphereGeometry(radius, 64, 48),
+  mat
+);
+   if (p.name === 'Saturn') {
+  const ringTexture = textureLoader.load('/textures/saturn-ring.png');
+  ringTexture.colorSpace = THREE.SRGBColorSpace;
+
+  const ringMaterial = new THREE.MeshBasicMaterial({
+    map: ringTexture,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.9,
+    alphaTest: 0.08
+  });
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(radius * 1.25, radius * 2.1, 128),
+    ringMaterial
+  );
+
+  ring.rotation.x = -Math.PI / 2.25;
+  mesh.add(ring);
+}
+   mesh.position.set(Math.cos(i*1.4)*orbit,0,Math.sin(i*1.4)*orbit);
+   mesh.userData = {planet: p};
+   scene.add(mesh);
+   meshes.push(mesh);
   });
   const ray=new THREE.Raycaster(), pointer=new THREE.Vector2();
   const click=e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshes)[0];if(hit)onSelect(hit.object.userData.planet.name);};
